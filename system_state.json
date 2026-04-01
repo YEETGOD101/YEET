@@ -1,0 +1,15 @@
+{
+  "autonomous_mode": true,
+  "turbo_mode": false,
+  "active_subagents": [],
+  "system_state": "stable",
+  "queue_length": 0,
+  "in_progress": 1,
+  "completed": 0,
+  "failed": 0,
+  "active_task": {
+    "type": "browser",
+    "url": "https://example.com"
+  },
+  "status": "running"
+}

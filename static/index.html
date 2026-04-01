@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>OpenClaw Control Panel</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; background: #111; color: #eee; }
+    button { margin-right: 10px; padding: 10px 14px; }
+    .box { border: 1px solid #444; padding: 16px; margin-top: 16px; border-radius: 8px; }
+    pre { white-space: pre-wrap; word-wrap: break-word; }
+  </style>
+</head>
+<body>
+  <h1>OpenClaw Control Panel</h1>
+
+  <button onclick="toggleTurbo()">Toggle Turbo</button>
+  <button onclick="addSample()">Add Sample Task</button>
+
+  <div class="box">
+    <h2>System State</h2>
+    <pre id="state"></pre>
+  </div>
+
+  <div class="box">
+    <h2>Task Queue</h2>
+    <pre id="queue"></pre>
+  </div>
+
+  <script>
+    const stateEl = document.getElementById("state");
+    const queueEl = document.getElementById("queue");
+
+    async function toggleTurbo() {
+      await fetch("/api/toggle-turbo", { method: "POST" });
+    }
+
+    async function addSample() {
+      await fetch("/api/queue/add-sample", { method: "POST" });
+    }
+
+    const ws = new WebSocket(`ws://${location.host}/ws`);
+    ws.onmessage = (event) => {
+      const data = JSON.parse(event.data);
+      stateEl.textContent = JSON.stringify(data.state, null, 2);
+      queueEl.textContent = JSON.stringify(data.queue, null, 2);
+    };
+  </script>
+</body>
+</html>

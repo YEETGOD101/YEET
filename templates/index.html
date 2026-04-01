@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>OpenClaw Dashboard</title>
+    <style>
+        body { font-family: Arial; padding: 30px; background: #111; color: #0f0; }
+        button { margin: 5px; padding: 10px; background: black; color: #0f0; border: 1px solid #0f0; }
+        input { padding: 8px; background: black; color: #0f0; border: 1px solid #0f0; }
+        pre { background: #000; padding: 10px; border: 1px solid #0f0; }
+    </style>
+</head>
+<body>
+
+<h1>⚡ OpenClaw Control Panel</h1>
+
+<h2>Agents</h2>
+<pre>
+{% for agent in agents %}
+{{ agent }}
+{% endfor %}
+</pre>
+
+<h2>Controls</h2>
+
+<form method="post" action="/toggle-turbo">
+    <button type="submit">Toggle Turbo</button>
+</form>
+
+<form method="post" action="/stop-all">
+    <button type="submit">STOP ALL</button>
+</form>
+
+<form method="post" action="/kill-subagent">
+    <input name="agent_name" placeholder="subagent name">
+    <button type="submit">Kill Subagent</button>
+</form>
+
+{% if message %}
+<p>{{ message }}</p>
+{% endif %}
+
+</body>
+</html>

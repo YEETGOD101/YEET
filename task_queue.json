@@ -1,0 +1,14 @@
+{
+  "queue": [],
+  "in_progress": [],
+  "completed": [
+    {
+      "type": "document_api",
+      "platform": "google_docs",
+      "action": "copy",
+      "url": "https://docs.google.com/document/d/1sei_O-pV9KJcxmtJrUeRJfwy8fXyXfOj-8IicL_8PZw/edit?pli=1&tab=t.0",
+      "copy_name": "My Copied Google Doc"
+    }
+  ],
+  "failed": []
+}

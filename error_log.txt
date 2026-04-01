@@ -1,0 +1,8 @@
+[2026-03-30T17:06:04.894069] System check OK for error_log
+[2026-03-30 17:06:24] ERROR: Task failed after 2 attempts. Last output: error: unknown option '--browser-profile'
+[2026-03-30T17:09:38.283130] System check OK for error_log
+[2026-03-30 17:09:57] ERROR: Task failed after 2 attempts. Last output: error: unknown option '--browser-profile'
+[2026-03-30T17:15:18.893689] System check OK for error_log
+[2026-03-30 17:15:38] ERROR: Task failed after 2 attempts. Last output: error: unknown option '--browser-profile'
+[2026-03-30T17:20:27.119289] System check OK for error_log
+[2026-03-30T23:28:57.435369] System check OK for error_log
